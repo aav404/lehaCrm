@@ -1,0 +1,8 @@
+<Window x:Class="PaymentRegistry.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="История изменений" Width="720" Height="500" ResizeMode="NoResize"
+        Style="{StaticResource {x:Type Window}}" WindowStartupLocation="CenterOwner">
+    <TextBox x:Name="Timeline" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+             Padding="10" Margin="16" AutomationProperties.Name="История изменений"/>
+</Window>
