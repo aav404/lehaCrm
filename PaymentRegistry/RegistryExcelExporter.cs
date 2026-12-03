@@ -88,8 +88,8 @@ internal static class RegistryExcelExporter
             {
                 var gross = Reference('D', rowNumber);
                 var percent = Reference('E', rowNumber);
-                cells[5].Add(new XElement(Sheet + "f", $"INT(ROUND({gross}-({gross}*{percent}),10)+0.5)"));
-                SetNumber(cells[5], invoice.NetAmount);
+                cells[5].Add(new XElement(Sheet + "f", $"{gross}-({gross}*{percent})"));
+                SetNumber(cells[5], invoice.ExactNetAmount);
             }
             SetNumber(cells[6], invoice.GivenAmount);
             SetDate(cells[7], invoice.GivenDate);

@@ -78,18 +78,12 @@ public sealed partial class Invoice : IEditableObject, INotifyPropertyChanged
     }
 
     [JsonIgnore]
-    public decimal? NetAmount
-    {
-        get
-        {
-            if (Amount is not { } amount)
-                return null;
+    internal decimal? ExactNetAmount => Amount - Amount * (DiscountPercent / 100m);
 
-            var net = amount - amount * (DiscountPercent / 100m);
-            var whole = decimal.Floor(net);
-            return net - whole >= 0.5m ? whole + 1 : whole;
-        }
-    }
+    [JsonIgnore]
+    public decimal? NetAmount => ExactNetAmount is { } amount
+        ? decimal.Round(amount, 0, MidpointRounding.AwayFromZero)
+        : null;
 
     public DateOnly? InvoiceDate { get; set; }
     public DateOnly? PaymentDate { get; set; }

@@ -359,12 +359,12 @@ public partial class MainWindow : Window
             if (invoice.StatusCode == "paid")
                 paidCount++;
             amountTotal += invoice.Amount ?? 0m;
-            netTotal += invoice.NetAmount ?? 0m;
+            netTotal += invoice.ExactNetAmount ?? 0m;
         }
 
         Summary.Text = $"Показано: {shownCount} из {_data.Invoices.Count}   ·   Оплачено: {paidCount}";
         Total.Text = amountTotal.ToString("N0", Russian);
-        NetAmountTotal.Text = netTotal.ToString("N0", Russian);
+        NetAmountTotal.Text = decimal.Round(netTotal, 0, MidpointRounding.AwayFromZero).ToString("N0", Russian);
         EmptyMessage.Text = _data.Invoices.Count == 0 ? "Записей пока нет" : "По заданным условиям ничего не найдено";
     }
 
